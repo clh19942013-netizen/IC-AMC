@@ -1,0 +1,45 @@
+# ===================== 数据集选择 =====================
+# 可选: rml2016 / rml2018    (也可在命令行用 --dataset 覆盖)
+# rml2016: 公开数据集 RadioML 2016.10a, pkl 字典文件, 样本 2x128, 11 类
+# rml2018: 公开数据集 RadioML 2018.01a, hdf5 文件, X=信号, Y=one-hot 标签, Z=信噪比, 样本 2x1024
+dataset: rml2018
+
+datasets:                                                                  
+  rml2016:                                                                 
+    path: E:/data/radioML/RML2016.10a/RML2016.10a_dict.pkl                 
+    batch_size: 100                                                        
+    min_snr: null                                                           
+    
+  rml2018:                                                                 
+    path: E:/data/radioML/2018.01.OSC.0001_1024x2M.h5/GOLD_XYZ_OSC.0001_1024.hdf5           
+    batch_size: 100                                                        
+    min_snr: null                                                          
+ 
+# ===================== 训练参数 =====================                       
+batch_size: 100                                                            
+epochs: 1000                                                             
+
+# optimization Adam or SGD                                                 
+method: Adam                                                               
+lr: 1.0e-3                                                                 
+momentum: 0.9                                                              
+weight_decay: 2.0e-3                                                      
+
+# ---- 学习率调度与早停  ----
+lr_factor: 0.5                                                            
+lr_patience: 5                                                             
+early_stop_patience: 50                                                    
+
+# ===================== 损失函数  =====================             
+loss_alpha: 0.5                                                            
+
+# ===================== 网络结构   =====================
+model:                                                                     
+  hidden_ch: 32                                                            
+  cnn_out: 32                                                             
+  lstm_hidden: 112                                                        
+  rnn_layers: 2                                                          
+  nhead: 8                                                               
+  ffn_dim: 100                                                            
+  enc_layers: 1                                                           
+  fc_hidden: 64                                                         
